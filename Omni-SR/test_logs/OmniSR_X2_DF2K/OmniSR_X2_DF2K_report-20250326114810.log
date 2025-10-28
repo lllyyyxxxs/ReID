@@ -1,0 +1,664 @@
+[1]-[parameters] env_config--{'train_log_root': './train_logs', 'test_log_root': './test_logs', 'systemLog': './system/system_log.log', 'dataset_paths': {'Flickr': './DataSet/Flickr', 'DIV2K': './DataSet/DIV2K', 'DF2K': {'Flickr': './DataSet/Flickr', 'DIV2K': './DataSet/DIV2K'}}, 'test_dataset_paths': {'urban100': './benchmark', 'b100': './benchmark', 'set5': './benchmark', 'set14': './benchmark', 'manga109': './benchmark', 'cuhk03_images_detected': './benchmark/test/cuhk03', 'cuhk03_images_labeled': './benchmark/test/cuhk03', 'dukemtmc-reid_bounding_box_test': './benchmark/test/dukemtmc-reid', 'dukemtmc-reid_bounding_box_train': './benchmark/test/dukemtmc-reid', 'dukemtmc-reid_query': './benchmark/test/dukemtmc-reid', 'market1501_bounding_box_test': './benchmark/test/market1501', 'market1501_bounding_box_train': './benchmark/test/market1501', 'market1501_query': './benchmark/test/market1501'}, 'train_config_path': './train_yamls', 'train_scripts_path': './train_scripts', 'test_scripts_path': './test_scripts', 'config_json_name': 'model_config.json', 'machine_config': './GUI/machines.json', 'matlab_save_path': './SR/'}
+[2]-[parameters] version--OmniSR_X2_DF2K
+[3]-[parameters] cuda--0
+[4]-[parameters] checkpoint_epoch--885
+[5]-[parameters] test_script_name--tester_Matlab
+[6]-[parameters] batch_size--64
+[7]-[parameters] node_ip--localhost
+[8]-[parameters] test_dataset_name--dukemtmc-reid_bounding_box_train
+[9]-[parameters] log_root_path--./train_logs
+[10]-[parameters] test_samples_path--./test_logs\OmniSR_X2_DF2K\samples
+[11]-[parameters] project_root--./train_logs\OmniSR_X2_DF2K
+[12]-[parameters] project_summary--./train_logs\OmniSR_X2_DF2K\summary
+[13]-[parameters] project_checkpoints--./train_logs\OmniSR_X2_DF2K\checkpoints
+[14]-[parameters] project_samples--./train_logs\OmniSR_X2_DF2K\samples
+[15]-[parameters] project_scripts--./train_logs\OmniSR_X2_DF2K\scripts
+[16]-[parameters] reporter_path--./train_logs\OmniSR_X2_DF2K\OmniSR_X2_DF2K_report
+[17]-[parameters] tag--OmniSR
+[18]-[parameters] phase--train
+[19]-[parameters] ckpt--74
+[20]-[parameters] experiment_description--DF2K X2
+[21]-[parameters] train_yaml--OmniSR_X2_DF2K.yaml
+[22]-[parameters] gamma--0.01
+[23]-[parameters] logger--tensorboard
+[24]-[parameters] local_rank--0
+[25]-[parameters] train_script_name--common
+[26]-[parameters] module_script_name--OmniSR
+[27]-[parameters] class_name--OmniSR
+[28]-[parameters] feature_num--64
+[29]-[parameters] module_params--{'upsampling': 2, 'kernel_size': 17, 'res_num': 5, 'block_num': 1, 'bias': True, 'block_script_name': 'OSA', 'block_class_name': 'OSA_Block', 'window_size': 8, 'pe': True, 'ffn_bias': True}
+[30]-[parameters] total_epoch--1000
+[31]-[parameters] dataloader--DF2K_memory
+[32]-[parameters] dataset_name--DF2K
+[33]-[parameters] random_seed--1234
+[34]-[parameters] dataset_params--{'lr_patch_size': 64, 'degradation': 'bicubic', 'image_scale': 2, 'subffix': 'png', 'dataloader_workers': 6, 'dataset_enlarge': 64, 'color_jitter': False, 'color_config': {'brightness': 0.02, 'contrast': 0.02, 'saturation': 0.02, 'hue': 0.02}, 'enable_reshuffle': False}
+[35]-[parameters] eval_dataloader--memory
+[36]-[parameters] eval_dataset_name--urban100
+[37]-[parameters] eval_batch_size--1
+[38]-[parameters] lr_decay--0.5
+[39]-[parameters] lr_decay_step--[250, 500, 750, 1000]
+[40]-[parameters] lr_decay_enable--True
+[41]-[parameters] optim_type--AdamW
+[42]-[parameters] optim_config--{'lr': 0.0005, 'betas': [0.9, 0.999], 'weight_decay': 0.0001}
+[43]-[parameters] l1_weight--30.0
+[44]-[parameters] perceptual--{'layer_weights': {'conv5_4': 1}, 'vgg_type': 'vgg19', 'use_input_norm': True, 'perceptual_weight': 1.0, 'criterion': 'l1'}
+[45]-[parameters] log_step--200
+[46]-[parameters] sample_step--200
+[47]-[parameters] model_save_epoch--1
+[48]-[parameters] use_tensorboard--True
+[49]-[parameters] checkpoint_names--{'generator_name': 'OmniSR'}
+[50]-[parameters] test_dataset_path--./benchmark/test/dukemtmc-reid
+[51]-[parameters] test_dataset_names--dukemtmc-reid_bounding_box_train
+[52]-[parameters] ckp_name--{}
+[53]-[parameters] com_base--train_logs.OmniSR_X2_DF2K.scripts.
+[54]-[2025-03-26 11:48:11]-[info] Model structure:
+[55]-[model] OmniSR(
+  (residual_layer): Sequential(
+    (0): OSAG(
+      (residual_layer): Sequential(
+        (0): OSA_Block(
+          (layer): Sequential(
+            (0): MBConvResidual(
+              (fn): Sequential(
+                (0): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1))
+                (1): GELU(approximate='none')
+                (2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=64)
+                (3): GELU(approximate='none')
+                (4): SqueezeExcitation(
+                  (gate): Sequential(
+                    (0): Reduce('b c h w -> b c', 'mean')
+                    (1): Linear(in_features=64, out_features=16, bias=False)
+                    (2): SiLU()
+                    (3): Linear(in_features=16, out_features=64, bias=False)
+                    (4): Sigmoid()
+                    (5): Rearrange('b c -> b c 1 1')
+                  )
+                )
+                (5): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1))
+              )
+              (dropsample): Dropsample()
+            )
+            (1): Rearrange('b d (x w1) (y w2) -> b x y w1 w2 d', w1=8, w2=8)
+            (2): PreNormResidual(
+              (norm): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+              (fn): Attention(
+                (to_qkv): Linear(in_features=64, out_features=192, bias=False)
+                (attend): Sequential(
+                  (0): Softmax(dim=-1)
+                  (1): Dropout(p=0.0, inplace=False)
+                )
+                (to_out): Sequential(
+                  (0): Linear(in_features=64, out_features=64, bias=False)
+                  (1): Dropout(p=0.0, inplace=False)
+                )
+                (rel_pos_bias): Embedding(225, 4)
+              )
+            )
+            (3): Rearrange('b x y w1 w2 d -> b d (x w1) (y w2)')
+            (4): Conv_PreNormResidual(
+              (norm): LayerNorm2d()
+              (fn): Gated_Conv_FeedForward(
+                (project_in): Conv2d(64, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (dwconv): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=128, bias=False)
+                (project_out): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              )
+            )
+            (5): Conv_PreNormResidual(
+              (norm): LayerNorm2d()
+              (fn): Channel_Attention(
+                (qkv): Conv2d(64, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (qkv_dwconv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=192, bias=False)
+                (project_out): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              )
+            )
+            (6): Conv_PreNormResidual(
+              (norm): LayerNorm2d()
+              (fn): Gated_Conv_FeedForward(
+                (project_in): Conv2d(64, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (dwconv): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=128, bias=False)
+                (project_out): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              )
+            )
+            (7): Rearrange('b d (w1 x) (w2 y) -> b x y w1 w2 d', w1=8, w2=8)
+            (8): PreNormResidual(
+              (norm): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+              (fn): Attention(
+                (to_qkv): Linear(in_features=64, out_features=192, bias=False)
+                (attend): Sequential(
+                  (0): Softmax(dim=-1)
+                  (1): Dropout(p=0.0, inplace=False)
+                )
+                (to_out): Sequential(
+                  (0): Linear(in_features=64, out_features=64, bias=False)
+                  (1): Dropout(p=0.0, inplace=False)
+                )
+                (rel_pos_bias): Embedding(225, 4)
+              )
+            )
+            (9): Rearrange('b x y w1 w2 d -> b d (w1 x) (w2 y)')
+            (10): Conv_PreNormResidual(
+              (norm): LayerNorm2d()
+              (fn): Gated_Conv_FeedForward(
+                (project_in): Conv2d(64, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (dwconv): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=128, bias=False)
+                (project_out): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              )
+            )
+            (11): Conv_PreNormResidual(
+              (norm): LayerNorm2d()
+              (fn): Channel_Attention_grid(
+                (qkv): Conv2d(64, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (qkv_dwconv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=192, bias=False)
+                (project_out): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              )
+            )
+            (12): Conv_PreNormResidual(
+              (norm): LayerNorm2d()
+              (fn): Gated_Conv_FeedForward(
+                (project_in): Conv2d(64, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (dwconv): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=128, bias=False)
+                (project_out): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              )
+            )
+          )
+        )
+        (1): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1))
+      )
+      (esa): ESA(
+        (conv1): Conv2d(64, 16, kernel_size=(1, 1), stride=(1, 1))
+        (conv_f): Conv2d(16, 16, kernel_size=(1, 1), stride=(1, 1))
+        (conv2): Conv2d(16, 16, kernel_size=(3, 3), stride=(2, 2))
+        (conv3): Conv2d(16, 16, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (conv4): Conv2d(16, 64, kernel_size=(1, 1), stride=(1, 1))
+        (sigmoid): Sigmoid()
+        (relu): ReLU(inplace=True)
+      )
+    )
+    (1): OSAG(
+      (residual_layer): Sequential(
+        (0): OSA_Block(
+          (layer): Sequential(
+            (0): MBConvResidual(
+              (fn): Sequential(
+                (0): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1))
+                (1): GELU(approximate='none')
+                (2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=64)
+                (3): GELU(approximate='none')
+                (4): SqueezeExcitation(
+                  (gate): Sequential(
+                    (0): Reduce('b c h w -> b c', 'mean')
+                    (1): Linear(in_features=64, out_features=16, bias=False)
+                    (2): SiLU()
+                    (3): Linear(in_features=16, out_features=64, bias=False)
+                    (4): Sigmoid()
+                    (5): Rearrange('b c -> b c 1 1')
+                  )
+                )
+                (5): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1))
+              )
+              (dropsample): Dropsample()
+            )
+            (1): Rearrange('b d (x w1) (y w2) -> b x y w1 w2 d', w1=8, w2=8)
+            (2): PreNormResidual(
+              (norm): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+              (fn): Attention(
+                (to_qkv): Linear(in_features=64, out_features=192, bias=False)
+                (attend): Sequential(
+                  (0): Softmax(dim=-1)
+                  (1): Dropout(p=0.0, inplace=False)
+                )
+                (to_out): Sequential(
+                  (0): Linear(in_features=64, out_features=64, bias=False)
+                  (1): Dropout(p=0.0, inplace=False)
+                )
+                (rel_pos_bias): Embedding(225, 4)
+              )
+            )
+            (3): Rearrange('b x y w1 w2 d -> b d (x w1) (y w2)')
+            (4): Conv_PreNormResidual(
+              (norm): LayerNorm2d()
+              (fn): Gated_Conv_FeedForward(
+                (project_in): Conv2d(64, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (dwconv): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=128, bias=False)
+                (project_out): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              )
+            )
+            (5): Conv_PreNormResidual(
+              (norm): LayerNorm2d()
+              (fn): Channel_Attention(
+                (qkv): Conv2d(64, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (qkv_dwconv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=192, bias=False)
+                (project_out): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              )
+            )
+            (6): Conv_PreNormResidual(
+              (norm): LayerNorm2d()
+              (fn): Gated_Conv_FeedForward(
+                (project_in): Conv2d(64, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (dwconv): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=128, bias=False)
+                (project_out): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              )
+            )
+            (7): Rearrange('b d (w1 x) (w2 y) -> b x y w1 w2 d', w1=8, w2=8)
+            (8): PreNormResidual(
+              (norm): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+              (fn): Attention(
+                (to_qkv): Linear(in_features=64, out_features=192, bias=False)
+                (attend): Sequential(
+                  (0): Softmax(dim=-1)
+                  (1): Dropout(p=0.0, inplace=False)
+                )
+                (to_out): Sequential(
+                  (0): Linear(in_features=64, out_features=64, bias=False)
+                  (1): Dropout(p=0.0, inplace=False)
+                )
+                (rel_pos_bias): Embedding(225, 4)
+              )
+            )
+            (9): Rearrange('b x y w1 w2 d -> b d (w1 x) (w2 y)')
+            (10): Conv_PreNormResidual(
+              (norm): LayerNorm2d()
+              (fn): Gated_Conv_FeedForward(
+                (project_in): Conv2d(64, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (dwconv): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=128, bias=False)
+                (project_out): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              )
+            )
+            (11): Conv_PreNormResidual(
+              (norm): LayerNorm2d()
+              (fn): Channel_Attention_grid(
+                (qkv): Conv2d(64, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (qkv_dwconv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=192, bias=False)
+                (project_out): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              )
+            )
+            (12): Conv_PreNormResidual(
+              (norm): LayerNorm2d()
+              (fn): Gated_Conv_FeedForward(
+                (project_in): Conv2d(64, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (dwconv): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=128, bias=False)
+                (project_out): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              )
+            )
+          )
+        )
+        (1): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1))
+      )
+      (esa): ESA(
+        (conv1): Conv2d(64, 16, kernel_size=(1, 1), stride=(1, 1))
+        (conv_f): Conv2d(16, 16, kernel_size=(1, 1), stride=(1, 1))
+        (conv2): Conv2d(16, 16, kernel_size=(3, 3), stride=(2, 2))
+        (conv3): Conv2d(16, 16, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (conv4): Conv2d(16, 64, kernel_size=(1, 1), stride=(1, 1))
+        (sigmoid): Sigmoid()
+        (relu): ReLU(inplace=True)
+      )
+    )
+    (2): OSAG(
+      (residual_layer): Sequential(
+        (0): OSA_Block(
+          (layer): Sequential(
+            (0): MBConvResidual(
+              (fn): Sequential(
+                (0): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1))
+                (1): GELU(approximate='none')
+                (2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=64)
+                (3): GELU(approximate='none')
+                (4): SqueezeExcitation(
+                  (gate): Sequential(
+                    (0): Reduce('b c h w -> b c', 'mean')
+                    (1): Linear(in_features=64, out_features=16, bias=False)
+                    (2): SiLU()
+                    (3): Linear(in_features=16, out_features=64, bias=False)
+                    (4): Sigmoid()
+                    (5): Rearrange('b c -> b c 1 1')
+                  )
+                )
+                (5): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1))
+              )
+              (dropsample): Dropsample()
+            )
+            (1): Rearrange('b d (x w1) (y w2) -> b x y w1 w2 d', w1=8, w2=8)
+            (2): PreNormResidual(
+              (norm): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+              (fn): Attention(
+                (to_qkv): Linear(in_features=64, out_features=192, bias=False)
+                (attend): Sequential(
+                  (0): Softmax(dim=-1)
+                  (1): Dropout(p=0.0, inplace=False)
+                )
+                (to_out): Sequential(
+                  (0): Linear(in_features=64, out_features=64, bias=False)
+                  (1): Dropout(p=0.0, inplace=False)
+                )
+                (rel_pos_bias): Embedding(225, 4)
+              )
+            )
+            (3): Rearrange('b x y w1 w2 d -> b d (x w1) (y w2)')
+            (4): Conv_PreNormResidual(
+              (norm): LayerNorm2d()
+              (fn): Gated_Conv_FeedForward(
+                (project_in): Conv2d(64, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (dwconv): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=128, bias=False)
+                (project_out): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              )
+            )
+            (5): Conv_PreNormResidual(
+              (norm): LayerNorm2d()
+              (fn): Channel_Attention(
+                (qkv): Conv2d(64, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (qkv_dwconv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=192, bias=False)
+                (project_out): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              )
+            )
+            (6): Conv_PreNormResidual(
+              (norm): LayerNorm2d()
+              (fn): Gated_Conv_FeedForward(
+                (project_in): Conv2d(64, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (dwconv): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=128, bias=False)
+                (project_out): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              )
+            )
+            (7): Rearrange('b d (w1 x) (w2 y) -> b x y w1 w2 d', w1=8, w2=8)
+            (8): PreNormResidual(
+              (norm): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+              (fn): Attention(
+                (to_qkv): Linear(in_features=64, out_features=192, bias=False)
+                (attend): Sequential(
+                  (0): Softmax(dim=-1)
+                  (1): Dropout(p=0.0, inplace=False)
+                )
+                (to_out): Sequential(
+                  (0): Linear(in_features=64, out_features=64, bias=False)
+                  (1): Dropout(p=0.0, inplace=False)
+                )
+                (rel_pos_bias): Embedding(225, 4)
+              )
+            )
+            (9): Rearrange('b x y w1 w2 d -> b d (w1 x) (w2 y)')
+            (10): Conv_PreNormResidual(
+              (norm): LayerNorm2d()
+              (fn): Gated_Conv_FeedForward(
+                (project_in): Conv2d(64, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (dwconv): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=128, bias=False)
+                (project_out): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              )
+            )
+            (11): Conv_PreNormResidual(
+              (norm): LayerNorm2d()
+              (fn): Channel_Attention_grid(
+                (qkv): Conv2d(64, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (qkv_dwconv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=192, bias=False)
+                (project_out): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              )
+            )
+            (12): Conv_PreNormResidual(
+              (norm): LayerNorm2d()
+              (fn): Gated_Conv_FeedForward(
+                (project_in): Conv2d(64, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (dwconv): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=128, bias=False)
+                (project_out): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              )
+            )
+          )
+        )
+        (1): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1))
+      )
+      (esa): ESA(
+        (conv1): Conv2d(64, 16, kernel_size=(1, 1), stride=(1, 1))
+        (conv_f): Conv2d(16, 16, kernel_size=(1, 1), stride=(1, 1))
+        (conv2): Conv2d(16, 16, kernel_size=(3, 3), stride=(2, 2))
+        (conv3): Conv2d(16, 16, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (conv4): Conv2d(16, 64, kernel_size=(1, 1), stride=(1, 1))
+        (sigmoid): Sigmoid()
+        (relu): ReLU(inplace=True)
+      )
+    )
+    (3): OSAG(
+      (residual_layer): Sequential(
+        (0): OSA_Block(
+          (layer): Sequential(
+            (0): MBConvResidual(
+              (fn): Sequential(
+                (0): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1))
+                (1): GELU(approximate='none')
+                (2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=64)
+                (3): GELU(approximate='none')
+                (4): SqueezeExcitation(
+                  (gate): Sequential(
+                    (0): Reduce('b c h w -> b c', 'mean')
+                    (1): Linear(in_features=64, out_features=16, bias=False)
+                    (2): SiLU()
+                    (3): Linear(in_features=16, out_features=64, bias=False)
+                    (4): Sigmoid()
+                    (5): Rearrange('b c -> b c 1 1')
+                  )
+                )
+                (5): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1))
+              )
+              (dropsample): Dropsample()
+            )
+            (1): Rearrange('b d (x w1) (y w2) -> b x y w1 w2 d', w1=8, w2=8)
+            (2): PreNormResidual(
+              (norm): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+              (fn): Attention(
+                (to_qkv): Linear(in_features=64, out_features=192, bias=False)
+                (attend): Sequential(
+                  (0): Softmax(dim=-1)
+                  (1): Dropout(p=0.0, inplace=False)
+                )
+                (to_out): Sequential(
+                  (0): Linear(in_features=64, out_features=64, bias=False)
+                  (1): Dropout(p=0.0, inplace=False)
+                )
+                (rel_pos_bias): Embedding(225, 4)
+              )
+            )
+            (3): Rearrange('b x y w1 w2 d -> b d (x w1) (y w2)')
+            (4): Conv_PreNormResidual(
+              (norm): LayerNorm2d()
+              (fn): Gated_Conv_FeedForward(
+                (project_in): Conv2d(64, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (dwconv): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=128, bias=False)
+                (project_out): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              )
+            )
+            (5): Conv_PreNormResidual(
+              (norm): LayerNorm2d()
+              (fn): Channel_Attention(
+                (qkv): Conv2d(64, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (qkv_dwconv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=192, bias=False)
+                (project_out): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              )
+            )
+            (6): Conv_PreNormResidual(
+              (norm): LayerNorm2d()
+              (fn): Gated_Conv_FeedForward(
+                (project_in): Conv2d(64, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (dwconv): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=128, bias=False)
+                (project_out): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              )
+            )
+            (7): Rearrange('b d (w1 x) (w2 y) -> b x y w1 w2 d', w1=8, w2=8)
+            (8): PreNormResidual(
+              (norm): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+              (fn): Attention(
+                (to_qkv): Linear(in_features=64, out_features=192, bias=False)
+                (attend): Sequential(
+                  (0): Softmax(dim=-1)
+                  (1): Dropout(p=0.0, inplace=False)
+                )
+                (to_out): Sequential(
+                  (0): Linear(in_features=64, out_features=64, bias=False)
+                  (1): Dropout(p=0.0, inplace=False)
+                )
+                (rel_pos_bias): Embedding(225, 4)
+              )
+            )
+            (9): Rearrange('b x y w1 w2 d -> b d (w1 x) (w2 y)')
+            (10): Conv_PreNormResidual(
+              (norm): LayerNorm2d()
+              (fn): Gated_Conv_FeedForward(
+                (project_in): Conv2d(64, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (dwconv): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=128, bias=False)
+                (project_out): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              )
+            )
+            (11): Conv_PreNormResidual(
+              (norm): LayerNorm2d()
+              (fn): Channel_Attention_grid(
+                (qkv): Conv2d(64, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (qkv_dwconv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=192, bias=False)
+                (project_out): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              )
+            )
+            (12): Conv_PreNormResidual(
+              (norm): LayerNorm2d()
+              (fn): Gated_Conv_FeedForward(
+                (project_in): Conv2d(64, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (dwconv): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=128, bias=False)
+                (project_out): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              )
+            )
+          )
+        )
+        (1): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1))
+      )
+      (esa): ESA(
+        (conv1): Conv2d(64, 16, kernel_size=(1, 1), stride=(1, 1))
+        (conv_f): Conv2d(16, 16, kernel_size=(1, 1), stride=(1, 1))
+        (conv2): Conv2d(16, 16, kernel_size=(3, 3), stride=(2, 2))
+        (conv3): Conv2d(16, 16, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (conv4): Conv2d(16, 64, kernel_size=(1, 1), stride=(1, 1))
+        (sigmoid): Sigmoid()
+        (relu): ReLU(inplace=True)
+      )
+    )
+    (4): OSAG(
+      (residual_layer): Sequential(
+        (0): OSA_Block(
+          (layer): Sequential(
+            (0): MBConvResidual(
+              (fn): Sequential(
+                (0): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1))
+                (1): GELU(approximate='none')
+                (2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=64)
+                (3): GELU(approximate='none')
+                (4): SqueezeExcitation(
+                  (gate): Sequential(
+                    (0): Reduce('b c h w -> b c', 'mean')
+                    (1): Linear(in_features=64, out_features=16, bias=False)
+                    (2): SiLU()
+                    (3): Linear(in_features=16, out_features=64, bias=False)
+                    (4): Sigmoid()
+                    (5): Rearrange('b c -> b c 1 1')
+                  )
+                )
+                (5): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1))
+              )
+              (dropsample): Dropsample()
+            )
+            (1): Rearrange('b d (x w1) (y w2) -> b x y w1 w2 d', w1=8, w2=8)
+            (2): PreNormResidual(
+              (norm): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+              (fn): Attention(
+                (to_qkv): Linear(in_features=64, out_features=192, bias=False)
+                (attend): Sequential(
+                  (0): Softmax(dim=-1)
+                  (1): Dropout(p=0.0, inplace=False)
+                )
+                (to_out): Sequential(
+                  (0): Linear(in_features=64, out_features=64, bias=False)
+                  (1): Dropout(p=0.0, inplace=False)
+                )
+                (rel_pos_bias): Embedding(225, 4)
+              )
+            )
+            (3): Rearrange('b x y w1 w2 d -> b d (x w1) (y w2)')
+            (4): Conv_PreNormResidual(
+              (norm): LayerNorm2d()
+              (fn): Gated_Conv_FeedForward(
+                (project_in): Conv2d(64, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (dwconv): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=128, bias=False)
+                (project_out): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              )
+            )
+            (5): Conv_PreNormResidual(
+              (norm): LayerNorm2d()
+              (fn): Channel_Attention(
+                (qkv): Conv2d(64, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (qkv_dwconv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=192, bias=False)
+                (project_out): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              )
+            )
+            (6): Conv_PreNormResidual(
+              (norm): LayerNorm2d()
+              (fn): Gated_Conv_FeedForward(
+                (project_in): Conv2d(64, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (dwconv): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=128, bias=False)
+                (project_out): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              )
+            )
+            (7): Rearrange('b d (w1 x) (w2 y) -> b x y w1 w2 d', w1=8, w2=8)
+            (8): PreNormResidual(
+              (norm): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+              (fn): Attention(
+                (to_qkv): Linear(in_features=64, out_features=192, bias=False)
+                (attend): Sequential(
+                  (0): Softmax(dim=-1)
+                  (1): Dropout(p=0.0, inplace=False)
+                )
+                (to_out): Sequential(
+                  (0): Linear(in_features=64, out_features=64, bias=False)
+                  (1): Dropout(p=0.0, inplace=False)
+                )
+                (rel_pos_bias): Embedding(225, 4)
+              )
+            )
+            (9): Rearrange('b x y w1 w2 d -> b d (w1 x) (w2 y)')
+            (10): Conv_PreNormResidual(
+              (norm): LayerNorm2d()
+              (fn): Gated_Conv_FeedForward(
+                (project_in): Conv2d(64, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (dwconv): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=128, bias=False)
+                (project_out): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              )
+            )
+            (11): Conv_PreNormResidual(
+              (norm): LayerNorm2d()
+              (fn): Channel_Attention_grid(
+                (qkv): Conv2d(64, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (qkv_dwconv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=192, bias=False)
+                (project_out): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              )
+            )
+            (12): Conv_PreNormResidual(
+              (norm): LayerNorm2d()
+              (fn): Gated_Conv_FeedForward(
+                (project_in): Conv2d(64, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (dwconv): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=128, bias=False)
+                (project_out): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              )
+            )
+          )
+        )
+        (1): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1))
+      )
+      (esa): ESA(
+        (conv1): Conv2d(64, 16, kernel_size=(1, 1), stride=(1, 1))
+        (conv_f): Conv2d(16, 16, kernel_size=(1, 1), stride=(1, 1))
+        (conv2): Conv2d(16, 16, kernel_size=(3, 3), stride=(2, 2))
+        (conv3): Conv2d(16, 16, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (conv4): Conv2d(16, 64, kernel_size=(1, 1), stride=(1, 1))
+        (sigmoid): Sigmoid()
+        (relu): ReLU(inplace=True)
+      )
+    )
+  )
+  (input): Conv2d(3, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+  (output): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+  (up): Sequential(
+    (0): Conv2d(64, 12, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (1): PixelShuffle(upscale_factor=2)
+  )
+)

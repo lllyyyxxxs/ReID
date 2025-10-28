@@ -1,0 +1,8 @@
+#python test.py -v "OmniSR_X2_DF2K" -s 885 -t tester_Matlab --test_dataset_name "cuhk03_images_detected"
+#python test.py -v "OmniSR_X2_DF2K" -s 885 -t tester_Matlab --test_dataset_name "cuhk03_images_labeled"
+python test.py -v "OmniSR_X2_DF2K" -s 885 -t tester_Matlab --test_dataset_name "dukemtmc-reid_bounding_box_test"
+python test.py -v "OmniSR_X2_DF2K" -s 885 -t tester_Matlab --test_dataset_name "dukemtmc-reid_bounding_box_train"
+python test.py -v "OmniSR_X2_DF2K" -s 885 -t tester_Matlab --test_dataset_name "dukemtmc-reid_query"
+python test.py -v "OmniSR_X2_DF2K" -s 885 -t tester_Matlab --test_dataset_name "market1501_bounding_box_test"
+python test.py -v "OmniSR_X2_DF2K" -s 885 -t tester_Matlab --test_dataset_name "market1501_bounding_box_train"
+python test.py -v "OmniSR_X2_DF2K" -s 885 -t tester_Matlab --test_dataset_name "market1501_query"

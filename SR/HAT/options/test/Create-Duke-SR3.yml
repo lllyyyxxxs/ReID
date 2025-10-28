@@ -1,0 +1,57 @@
+name: HAT_SRx2_ImageNet-pretrain
+model_type: HATModel
+scale: 2
+num_gpu: 1  # set num_gpu: 0 for cpu mode
+manual_seed: 0
+
+datasets:
+  test_1:  # the 1st test dataset
+    name: DukeMTMC-reID
+    type: SingleImageDataset
+    dataroot_gt: null
+#    dataroot_lq: datasets/DukeMTMC-reID/bounding_box_test
+#    dataroot_lq: datasets/DukeMTMC-reID/bounding_box_train
+    dataroot_lq: datasets/DukeMTMC-reID/query
+
+
+
+    io_backend:
+      type: disk
+
+
+#python -m hat.test -opt options/test/Create-Duke-SR1.yml
+#python -m hat.test -opt options/test/Create-Duke-SR2.yml
+#python -m hat.test -opt options/test/Create-Duke-SR3.yml
+
+
+# network structures
+network_g:
+  type: HAT
+  upscale: 2
+  in_chans: 3
+  img_size: 64
+  window_size: 16
+  compress_ratio: 3
+  squeeze_factor: 30
+  conv_scale: 0.01
+  overlap_ratio: 0.5
+  img_range: 1.
+  depths: [6, 6, 6, 6, 6, 6]
+  embed_dim: 180
+  num_heads: [6, 6, 6, 6, 6, 6]
+  mlp_ratio: 2
+  upsampler: 'pixelshuffle'
+  resi_connection: '1conv'
+
+
+# path
+path:
+  pretrain_network_g: experiments/train_HAT_SRx2_finetune_from_ImageNet_pretrain/models/net_g_latest.pth
+  strict_load_g: true
+  param_key_g: 'params_ema'
+  results_root: results/images_detected-sr
+
+# validation settings
+val:
+  save_img: true
+  suffix: ~  # add suffix to saved images, if None, use exp name
